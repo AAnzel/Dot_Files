@@ -53,7 +53,7 @@ ${color3}${battery_bar 6,400}
 
 ${color3}MEMORY & SWAP    ${hr 2:0}
 ${color4}RAM Usage:${color0} $mem / $memmax${alignr}[$memperc%]
-${color3}${memgraph 40,400 FFFFFF FFDE21}
+${color3}${membar 6,400}
 ${color4}Swap Usage:${color0} $swap / $swapmax${alignr}[$swapperc%]
 ${color3}${swapbar 6,400}
 
