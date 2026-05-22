@@ -13,10 +13,9 @@ sudo apt full-upgrade -y
 # 1.0: installing all of the programs
 echo
 echo "================= Installing programs ================="
-sudo add-apt-repository ppa:zhangsongcui3371/fastfetch
-sudo apt install -y vlc qbittorrent fastfetch conky-all rclone keepassxc ruby-full ruby-devel libyaml-devel imagemagick optipng sassc inkscape curl
+sudo apt install -y fastfetch conky-all rclone ruby-full ruby-devel libyaml-devel imagemagick optipng sassc curl
 sudo gem install bundler
-flatpak install --noninteractive -y flathub com.viber.Viber com.skype.Client org.signal.Signal com.vscodium.codium 
+flatpak install --noninteractive -y flathub com.viber.Viber org.signal.Signal com.github.xournalpp.xournalpp com.heroicgameslauncher.hgl com.microsoft.Edge dev.cappsy.CosmicExtAppletDrives org.bunkus.mkvtoolnix-gui org.keepassxc.KeePassXC org.libreoffice.LibreOffice org.qbittorrent.qBittorrent org.videolan.VLC org.zotero.Zotero
 
 # 1.1: installing Docker
 curl -fsSL https://download.docker.com/linux/ubuntu/gpg | sudo gpg --dearmor -o /usr/share/keyrings/docker-archive-keyring.gpg
@@ -40,6 +39,8 @@ echo "================= Copying configuration files ================="
 cp to_do_list.txt ~/Documents/
 cp -r conky_configs/ ~/.config/
 cp conky.desktop ~/.config/autostart/
+
+cp -r zed/ ~/.config/
 
 # Adding .bashrc entry
 echo -e '\n############# Added by Aleksandar ##############\nexport PS1="\[$(tput bold)\]\[\033[38;5;39m\]\u\[$(tput sgr0)\]@\h | \[$(tput bold)\]\d\[$(tput sgr0)\] | \[$(tput bold)\]\t\[$(tput sgr0)\] \$(git branch 2> /dev/null | sed -e '/^[^*]/d' -e 's/* \(.*\)/(\1)/')\n[\w] \\$ \[$(tput sgr0)\]"\n###################################################\n' >> ~/.bashrc
@@ -75,4 +76,3 @@ echo "================= To do ================="
 cd ~/
 echo "1. Configure rclone."
 echo "2. Create and add new SSH key to GitHub, Azure, etc."
-echo "3. Sync VSCodium configs."

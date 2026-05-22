@@ -7,9 +7,53 @@
 // custom settings, run `zed: open default settings` from the
 // command palette (cmd-shift-p / ctrl-shift-p)
 {
+  "terminal": {
+    "dock": "right"
+  },
+  "experimental.theme_overrides": {
+    "players": [
+      {
+        "cursor": "#ffff00ff",
+      },
+    ],
+  },
+
+  "project_panel": {
+    "dock": "left",
+  },
+  "outline_panel": {
+    "dock": "left",
+  },
+  "collaboration_panel": {
+    "dock": "left",
+  },
+  "agent": {
+    "dock": "right",
+    "favorite_models": [],
+    "model_parameters": [],
+  },
+  "git_panel": {
+    "dock": "left",
+  },
+  "window_decorations": "client",
+  "tabs": {
+    "git_status": false,
+  },
+  "title_bar": {
+    "show_branch_status_icon": true,
+    "show_project_items": true,
+    "show_onboarding_banner": true,
+    "show_sign_in": false,
+    "show_user_menu": false,
+    "show_user_picture": true,
+    "show_menus": false,
+  },
+  "scrollbar": {
+    "show": "always",
+  },
   "telemetry": {
     "metrics": false,
-    "diagnostics": false
+    "diagnostics": false,
   },
   "disable_ai": true,
   "ui_font_size": 16,
@@ -17,7 +61,7 @@
   "theme": {
     "mode": "system",
     "light": "One Light",
-    "dark": "Ayu Dark"
+    "dark": "Ayu Dark",
   },
   "wrap_guides": [79, 80, 120],
   "cursor_shape": "block",
@@ -31,7 +75,7 @@
   "completions": {
     "words": "fallback",
     "lsp": true,
-    "lsp_fetch_timeout_ms": 100
+    "lsp_fetch_timeout_ms": 100,
   },
   "languages": {
     "Python": {
@@ -45,26 +89,22 @@
       "ensure_final_newline_on_save": true,
       "enable_language_server": true,
       "formatter": [
-        {
-          "code_actions": {
-            "source.organizeImports.ruff": true,
-            "source.fixAll.ruff": true
-          }
-        },
+        { "code_action": "source.organizeImports.ruff" },
+        { "code_action": "source.fixAll.ruff" },
         {
           "language_server": {
-            "name": "ruff"
-          }
-        }
-      ]
-    }
+            "name": "ruff",
+          },
+        },
+      ],
+    },
   },
   "lsp": {
     "pyright": {
       "settings": {
         // more - https://microsoft.github.io/pyright/#/configuration?id=main-configuration-options
-        "typeCheckingMode": "standard"
-      }
+        "typeCheckingMode": "standard",
+      },
     },
     "ruff": {
       "initialization_options": {
@@ -72,13 +112,13 @@
           "lineLength": 80,
           "lint": {
             "enable": true,
-            "preview": true
+            "preview": true,
           },
           "format": {
-            "preview": true
-          }
-        }
-      }
-    }
-  }
+            "preview": true,
+          },
+        },
+      },
+    },
+  },
 }
