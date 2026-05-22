@@ -14,17 +14,27 @@ echo
 echo "================= Installing programs ================="
 sudo dnf install -y vlc qbittorrent fastfetch conky rclone keepassxc ruby ImageMagick
 sudo gem install bundler
-flatpak install --noninteractive -y flathub com.viber.Viber com.skype.Client org.signal.Signal com.vscodium.codium 
+flatpak install --noninteractive -y flathub com.viber.Viber org.signal.Signal com.github.xournalpp.xournalpp com.heroicgameslauncher.hgl com.microsoft.Edge dev.cappsy.CosmicExtAppletDrives org.bunkus.mkvtoolnix-gui org.keepassxc.KeePassXC org.libreoffice.LibreOffice org.qbittorrent.qBittorrent org.videolan.VLC org.zotero.Zotero com.belmoussaoui.Authenticator com.vintagetechie.CosmicExtAppletTempest
 
 # 1.1: installing Docker
-#curl -fsSL https://download.docker.com/linux/ubuntu/gpg | sudo gpg --dearmor -o /usr/share/keyrings/docker-archive-keyring.gpg
+# curl -fsSL https://download.docker.com/linux/ubuntu/gpg | sudo gpg --dearmor -o /usr/share/keyrings/docker-archive-keyring.gpg
 
-#echo \
-#  "deb [arch=$(dpkg --print-architecture) signed-by=/usr/share/keyrings/docker-archive-keyring.gpg] https://download.docker.com/linux/ubuntu \
-#  $(lsb_release -cs) stable" | sudo tee /etc/apt/sources.list.d/docker.list > /dev/null
+# echo \
+#   "deb [arch=$(dpkg --print-architecture) signed-by=/usr/share/keyrings/docker-archive-keyring.gpg] https://download.docker.com/linux/ubuntu \
+#   $(lsb_release -cs) stable" | sudo tee /etc/apt/sources.list.d/docker.list > /dev/null
 
-#sudo apt update
-#sudo apt install -y docker-ce docker-ce-cli containerd.io
+# sudo apt update
+# sudo apt install -y docker-ce docker-ce-cli containerd.io
+
+# 1.2: Installing Mullvad
+sudo curl -fsSLo /usr/share/keyrings/mullvad-keyring.asc https://repository.mullvad.net/deb/mullvad-keyring.asc
+echo "deb [signed-by=/usr/share/keyrings/mullvad-keyring.asc arch=$( dpkg --print-architecture )] https://repository.mullvad.net/deb/stable $(lsb_release -cs) main" | sudo tee /etc/apt/sources.list.d/mullvad.list
+sudo apt update
+sudo apt install mullvad-vpn
+
+# 1.3: Installing Zed
+sudo curl -f https://zed.dev/install.sh | sh
+
 
 # 2.0: copying configuration files
 echo
@@ -32,6 +42,8 @@ echo "================= Copying configuration files ================="
 cp to_do_list.txt ~/Documents/
 cp -r conky_configs/ ~/.config/
 cp conky.desktop ~/.config/autostart/
+
+cp -r zed/ ~/.config/
 
 # Adding .bashrc entry
 echo -e '\n############# Added by Aleksandar ##############\nexport PS1="\[$(tput bold)\]\[\033[38;5;39m\]\u\[$(tput sgr0)\]@\h | \[$(tput bold)\]\d\[$(tput sgr0)\] | \[$(tput bold)\]\t\[$(tput sgr0)\] \$(git branch 2> /dev/null | sed -e '/^[^*]/d' -e 's/* \(.*\)/(\1)/')\n[\w] \\$ \[$(tput sgr0)\]"\n###################################################\n' >> ~/.bashrc
@@ -49,12 +61,11 @@ echo
 echo "================= Installing Miniconda and pip packages ================="
 conda update --all -y
 conda install -y numpy pandas scikit-learn
-conda install -y -c conda-forge jupyterlab pipreqs plotly
+conda install -y -c conda-forge jupyterlab plotly
 conda update --all -y
 conda clean --all -y
 conda update --all -y
 conda clean --all -y
-#pip install streamlit
 
 # 4.0: Git config
 echo
@@ -68,4 +79,3 @@ echo "================= To do ================="
 cd ~/
 echo "1. Configure rclone."
 echo "2. Create and add new SSH key to GitHub, Azure, etc."
-echo "3. Sync VSCodium configs."

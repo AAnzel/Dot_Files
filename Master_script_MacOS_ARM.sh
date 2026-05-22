@@ -35,14 +35,14 @@ brew bundle
 echo
 echo "================= Copying configuration files ================="
 cp to_do_list.txt ~/Documents/
-cp -r neofetch/ alacritty/ ~/.config/
+cp -r zed/  alacritty/ ~/.config/
 
 # Installing oh-my-zsh
 sh -c "$(curl -fsSL https://raw.githubusercontent.com/ohmyzsh/ohmyzsh/master/tools/install.sh)"
 
 
 # Adding .bashrc entry
-echo -e '\n############# Added by Aleksandar ##############\nneofetch\n bindkey "^R" 
+echo -e '\n############# Added by Aleksandar ##############\nneofetch\n bindkey "^R"
 history-incremental-search-backward\n###################################################\n' >> ~/.zshrc
 
 
@@ -59,7 +59,7 @@ echo
 echo "================= Installing Miniconda and pip packages ================="
 conda update --all -y
 conda install -y numpy pandas scikit-learn
-conda install -y -c conda-forge jupyterlab pipreqs plotly
+conda install -y -c conda-forge jupyterlab plotly
 conda update --all -y
 conda clean --all -y
 conda update --all -y
@@ -78,4 +78,3 @@ echo
 echo "================= To do ================="
 cd ~/
 echo "1. Create and add new SSH key to GitHub, Azure, etc."
-echo "2. Sync VSCodium configs."

@@ -15,7 +15,7 @@ echo
 echo "================= Installing programs ================="
 sudo apt install -y fastfetch conky-all rclone ruby-full ruby-devel libyaml-devel imagemagick optipng sassc curl
 sudo gem install bundler
-flatpak install --noninteractive -y flathub com.viber.Viber org.signal.Signal com.github.xournalpp.xournalpp com.heroicgameslauncher.hgl com.microsoft.Edge dev.cappsy.CosmicExtAppletDrives org.bunkus.mkvtoolnix-gui org.keepassxc.KeePassXC org.libreoffice.LibreOffice org.qbittorrent.qBittorrent org.videolan.VLC org.zotero.Zotero
+flatpak install --noninteractive -y flathub com.viber.Viber org.signal.Signal com.github.xournalpp.xournalpp com.heroicgameslauncher.hgl com.microsoft.Edge dev.cappsy.CosmicExtAppletDrives org.bunkus.mkvtoolnix-gui org.keepassxc.KeePassXC org.libreoffice.LibreOffice org.qbittorrent.qBittorrent org.videolan.VLC org.zotero.Zotero com.belmoussaoui.Authenticator com.vintagetechie.CosmicExtAppletTempest
 
 # 1.1: installing Docker
 curl -fsSL https://download.docker.com/linux/ubuntu/gpg | sudo gpg --dearmor -o /usr/share/keyrings/docker-archive-keyring.gpg
@@ -32,6 +32,10 @@ sudo curl -fsSLo /usr/share/keyrings/mullvad-keyring.asc https://repository.mull
 echo "deb [signed-by=/usr/share/keyrings/mullvad-keyring.asc arch=$( dpkg --print-architecture )] https://repository.mullvad.net/deb/stable $(lsb_release -cs) main" | sudo tee /etc/apt/sources.list.d/mullvad.list
 sudo apt update
 sudo apt install mullvad-vpn
+
+# 1.3: Installing Zed
+sudo curl -f https://zed.dev/install.sh | sh
+
 
 # 2.0: copying configuration files
 echo
@@ -58,7 +62,7 @@ echo
 echo "================= Installing Miniconda and pip packages ================="
 conda update --all -y
 conda install -y numpy pandas scikit-learn
-conda install -y -c conda-forge jupyterlab pipreqs plotly
+conda install -y -c conda-forge jupyterlab plotly
 conda update --all -y
 conda clean --all -y
 conda update --all -y
