@@ -7,6 +7,14 @@
 // custom settings, run `zed: open default settings` from the
 // command palette (cmd-shift-p / ctrl-shift-p)
 {
+  "agent_servers": {
+    
+  },
+  "proxy": "",
+  "edit_predictions": {
+    "provider": "ollama",
+    "allow_data_collection": "no"
+  },
   "terminal": {
     "dock": "right"
   },
@@ -28,6 +36,12 @@
     "dock": "left",
   },
   "agent": {
+    "default_profile": "minimal",
+    "default_model": {
+      "provider": "ollama",
+      "model": "qwen3.5:4b",
+      "enable_thinking": true
+    },
     "dock": "right",
     "favorite_models": [],
     "model_parameters": [],
@@ -55,7 +69,7 @@
     "metrics": false,
     "diagnostics": false,
   },
-  "disable_ai": true,
+  "disable_ai": false,
   "ui_font_size": 16,
   "buffer_font_size": 15,
   "theme": {
