@@ -13,23 +13,32 @@ sudo apt full-upgrade -y
 # 1.0: installing all of the programs
 echo
 echo "================= Installing programs ================="
-sudo apt install -y fastfetch conky-all rclone ruby-full ruby-devel libyaml-devel imagemagick optipng sassc curl
+sudo apt install -y fastfetch conky-all rclone ruby-full ruby-devel libyaml-devel imagemagick optipng sassc curl ca-certificates
 sudo gem install bundler
-flatpak install --noninteractive -y flathub com.viber.Viber org.signal.Signal com.github.xournalpp.xournalpp com.heroicgameslauncher.hgl com.microsoft.Edge dev.cappsy.CosmicExtAppletDrives org.bunkus.mkvtoolnix-gui org.keepassxc.KeePassXC org.libreoffice.LibreOffice org.qbittorrent.qBittorrent org.videolan.VLC org.zotero.Zotero com.belmoussaoui.Authenticator com.vintagetechie.CosmicExtAppletTempest
+flatpak install --noninteractive -y flathub com.belmoussaoui.Authenticator com.github.nwxnw.cosmic-ext-whether com.github.tchx84.Flatseal com.heroicgameslauncher.hgl com.microsoft.Edge com.viber.Viber de.bund.ausweisapp.ausweisapp2 dev.cappsy.CosmicExtAppletDrives org.bunkus.mkvtoolnix-gui org.keepassxc.KeePassXC org.libreoffice.LibreOffice org.qbittorrent.qBittorrent org.signal.Signal org.videolan.VLC org.zotero.Zotero
 
 # 1.1: installing Docker
-curl -fsSL https://download.docker.com/linux/ubuntu/gpg | sudo gpg --dearmor -o /usr/share/keyrings/docker-archive-keyring.gpg
+sudo apt remove $(dpkg --get-selections docker.io docker-compose docker-compose-v2 docker-doc docker-buildx podman-docker containerd runc | cut -f1)
+sudo install -m 0755 -d /etc/apt/keyrings
+sudo curl -fsSL https://download.docker.com/linux/ubuntu/gpg -o /etc/apt/keyrings/docker.asc
+sudo chmod a+r /etc/apt/keyrings/docker.asc
 
-echo \
-  "deb [arch=$(dpkg --print-architecture) signed-by=/usr/share/keyrings/docker-archive-keyring.gpg] https://download.docker.com/linux/ubuntu \
-  $(lsb_release -cs) stable" | sudo tee /etc/apt/sources.list.d/docker.list > /dev/null
+# Add the repository to Apt sources:
+sudo tee /etc/apt/sources.list.d/docker.sources <<EOF
+Types: deb
+URIs: https://download.docker.com/linux/ubuntu
+Suites: $(. /etc/os-release && echo "${UBUNTU_CODENAME:-$VERSION_CODENAME}")
+Components: stable
+Architectures: $(dpkg --print-architecture)
+Signed-By: /etc/apt/keyrings/docker.asc
+EOF
 
 sudo apt update
-sudo apt install -y docker-ce docker-ce-cli containerd.io
+sudo apt install docker-ce docker-ce-cli containerd.io docker-buildx-plugin docker-compose-plugin
 
 # 1.2: Installing Mullvad
 sudo curl -fsSLo /usr/share/keyrings/mullvad-keyring.asc https://repository.mullvad.net/deb/mullvad-keyring.asc
-echo "deb [signed-by=/usr/share/keyrings/mullvad-keyring.asc arch=$( dpkg --print-architecture )] https://repository.mullvad.net/deb/stable $(lsb_release -cs) main" | sudo tee /etc/apt/sources.list.d/mullvad.list
+echo "deb [signed-by=/usr/share/keyrings/mullvad-keyring.asc arch=$( dpkg --print-architecture )] https://repository.mullvad.net/deb/stable stable main" | sudo tee /etc/apt/sources.list.d/mullvad.list
 sudo apt update
 sudo apt install mullvad-vpn
 
@@ -56,6 +65,8 @@ echo "================= Installing Miniconda ================="
 mkdir -p ~/miniconda3
 wget https://repo.anaconda.com/miniconda/Miniconda3-latest-Linux-x86_64.sh -O ~/miniconda3/miniconda.sh
 bash ~/miniconda3/miniconda.sh -b -u -p ~/miniconda3
+source ~/miniconda3/bin/activate
+conda init --all
 rm -rf ~/miniconda3/miniconda.sh
 
 echo

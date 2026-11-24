@@ -14,7 +14,7 @@ echo
 echo "================= Installing programs ================="
 sudo dnf install -y vlc qbittorrent fastfetch conky rclone keepassxc ruby ImageMagick
 sudo gem install bundler
-flatpak install --noninteractive -y flathub com.viber.Viber org.signal.Signal com.github.xournalpp.xournalpp com.heroicgameslauncher.hgl com.microsoft.Edge dev.cappsy.CosmicExtAppletDrives org.bunkus.mkvtoolnix-gui org.keepassxc.KeePassXC org.libreoffice.LibreOffice org.qbittorrent.qBittorrent org.videolan.VLC org.zotero.Zotero com.belmoussaoui.Authenticator com.vintagetechie.CosmicExtAppletTempest
+flatpak install --noninteractive -y flathub com.belmoussaoui.Authenticator com.github.nwxnw.cosmic-ext-whether com.github.tchx84.Flatseal com.heroicgameslauncher.hgl com.microsoft.Edge com.viber.Viber de.bund.ausweisapp.ausweisapp2 dev.cappsy.CosmicExtAppletDrives org.bunkus.mkvtoolnix-gui org.keepassxc.KeePassXC org.libreoffice.LibreOffice org.qbittorrent.qBittorrent org.signal.Signal org.videolan.VLC org.zotero.Zotero
 
 # 1.1: installing Docker
 # curl -fsSL https://download.docker.com/linux/ubuntu/gpg | sudo gpg --dearmor -o /usr/share/keyrings/docker-archive-keyring.gpg
