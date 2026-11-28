@@ -13,7 +13,7 @@ sudo apt full-upgrade -y
 # 1.0: installing all of the programs
 echo
 echo "================= Installing programs ================="
-sudo apt install -y fastfetch conky-all rclone ruby-full ruby-dev libyaml-dev imagemagick optipng sassc curl ca-certificates
+sudo apt install -y fastfetch conky-all rclone ruby-full ruby-dev libyaml-dev build-essential libssl-dev pkg-config imagemagick optipng sassc curl ca-certificates
 sudo gem install bundler
 flatpak remote-add --if-not-exists --user flathub https://flathub.org/repo/flathub.flatpakrepo
 flatpak remote-add --if-not-exists --user cosmic https://apt.pop-os.org/cosmic/cosmic.flatpakrepo
