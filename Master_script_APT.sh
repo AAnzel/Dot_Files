@@ -20,6 +20,11 @@ flatpak remote-add --if-not-exists --user cosmic https://apt.pop-os.org/cosmic/c
 flatpak install --noninteractive --user -y flathub com.belmoussaoui.Authenticator com.heroicgameslauncher.hgl com.microsoft.Edge com.viber.Viber de.bund.ausweisapp.ausweisapp2 org.bunkus.mkvtoolnix-gui org.keepassxc.KeePassXC org.libreoffice.LibreOffice org.qbittorrent.qBittorrent org.signal.Signal org.videolan.VLC org.zotero.Zotero
 flatpak install --noninteractive --user -y cosmic com.github.nwxnw.cosmic-ext-whether dev.cappsy.CosmicExtAppletDrives
 
+flatpak override --user \
+  --filesystem=~/Games \
+  --filesystem=~/Downloads \
+  com.heroicgameslauncher.hgl
+
 # 1.1: installing Docker
 sudo apt remove $(dpkg --get-selections docker.io docker-compose docker-compose-v2 docker-doc docker-buildx podman-docker containerd runc | cut -f1)
 sudo install -m 0755 -d /etc/apt/keyrings
