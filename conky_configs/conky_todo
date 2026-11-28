@@ -1,17 +1,31 @@
+-- COSMIC colors; updated by conky_start.sh
+local accent = 'E7B143'
+
+local colors = {
+    text = 'FFFFFF',
+    label = '909090',
+    section = 'B0B0B0',
+    muted = '707070',
+    special = accent,
+    accent = accent,
+}
+
 conky.config = {
-	color0 = 'FFFFFF',
-	color2 = 'B22222',
-	color3 = '696969',
-	color4 = 'D3D3D3',
-	color5 = '6F6F6F',
-	color6 = '000000',
+    color0 = colors.text,
+    color2 = colors.accent,
+    color3 = colors.section,
+    color4 = colors.label,
+    color5 = colors.muted,
+    color6 = colors.special,
+    color7 = colors.accent,
+
     alignment = 'middle_left',
     background = false,
     border_width = 1,
     cpu_avg_samples = 4,
-    default_color = 'white',
-    default_outline_color = 'white',
-    default_shade_color = 'white',
+    default_color = colors.text,
+    default_outline_color = colors.text,
+    default_shade_color = colors.text,
     double_buffer = true,
     draw_borders = false,
     draw_graph_borders = true,
@@ -47,7 +61,7 @@ conky.config = {
 }
 
 conky.text = [[
-${color0}To do:
+${color7}To do:${color0}
 ${hr 1}
 ${exec cat ~/Documents/to_do_list.txt}
 $color

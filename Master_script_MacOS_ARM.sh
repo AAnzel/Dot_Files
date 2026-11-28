@@ -21,16 +21,6 @@ echo
 echo "================= Installing programs ================="
 brew bundle
 
-# 1.1: installing Docker
-#curl -fsSL https://download.docker.com/linux/ubuntu/gpg | sudo gpg --dearmor -o /usr/share/keyrings/docker-archive-keyring.gpg
-
-#echo \
-#  "deb [arch=$(dpkg --print-architecture) signed-by=/usr/share/keyrings/docker-archive-keyring.gpg] https://download.docker.com/linux/ubuntu \
-#  $(lsb_release -cs) stable" | sudo tee /etc/apt/sources.list.d/docker.list > /dev/null
-
-#sudo apt update
-#sudo apt install -y docker-ce docker-ce-cli containerd.io
-
 # 2.0: copying configuration files
 echo
 echo "================= Copying configuration files ================="
@@ -42,9 +32,15 @@ sh -c "$(curl -fsSL https://raw.githubusercontent.com/ohmyzsh/ohmyzsh/master/too
 
 
 # Adding .bashrc entry
-echo -e '\n############# Added by Aleksandar ##############\nneofetch\n bindkey "^R"
-history-incremental-search-backward\n###################################################\n' >> ~/.zshrc
+if ! grep -qF '# >>> Custom PS1 >>>' ~/.zshrc; then
+    cat >> ~/.zshrc <<'EOF'
 
+# >>> Custom PS1 >>>
+export PS1="\[$(tput bold)\]\[\033[38;5;39m\]\u\[$(tput sgr0)\]@\h | \[$(tput bold)\]\d\[$(tput sgr0)\] | \[$(tput bold)\]\t\[$(tput sgr0)\] \$(git branch 2> /dev/null | sed -e '/^[^*]/d' -e 's/* \(.*\)/(\1)/')
+[\w] \$ \[$(tput sgr0)\]"
+# <<< Custom PS1 <<<
+EOF
+fi
 
 
 # 3.0: installing Miniconda and packages
@@ -57,11 +53,6 @@ rm -rf ~/miniconda3/miniconda.sh
 
 echo
 echo "================= Installing Miniconda and pip packages ================="
-conda update --all -y
-conda install -y numpy pandas scikit-learn
-conda install -y -c conda-forge jupyterlab plotly
-conda update --all -y
-conda clean --all -y
 conda update --all -y
 conda clean --all -y
 #pip install streamlit

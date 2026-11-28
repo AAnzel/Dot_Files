@@ -1,0 +1,6 @@
+[Desktop Entry]
+Type=Application
+Name=Conky
+Comment=Start Conky at login
+Exec=/bin/sh /home/alexein-personal/.config/conky_configs/conky_start.sh
+Terminal=false

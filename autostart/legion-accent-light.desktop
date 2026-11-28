@@ -1,0 +1,6 @@
+[Desktop Entry]
+Type=Application
+Name=Legion Keyboard Accent Lighting
+Comment=Synchronize Legion keyboard RGB with COSMIC accent
+Exec=/bin/sh -c /home/alexein-personal/Documents/legion-accent-light.sh
+Terminal=false

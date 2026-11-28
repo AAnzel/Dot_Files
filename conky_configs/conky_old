@@ -1,16 +1,81 @@
+-- COSMIC colors; updated by conky_start.sh
+local accent = 'E7B143'
+
+local colors = {
+    text = 'FFFFFF',
+    label = '909090',
+    section = 'B0B0B0',
+    muted = '707070',
+    special = accent,
+    accent = accent,
+}
+
+
+local function section(title)
+    return '${color3}' .. title .. '    ${hr 2:0}\n'
+end
+
+local function label(text)
+    return '${color4}' .. text .. '${color0}'
+end
+
+local function bar(variable)
+    return '${color3}${' .. variable .. ' 6,400}\n'
+end
+
+local function graph(variable, device, width)
+    local device_part = device == '' and '' or device .. ' '
+
+    return '${color3}${' .. variable .. ' ' ..
+        device_part .. '40,' .. width ..
+        ' FFFFFF ' .. colors.accent .. ' scale -t}'
+end
+
+local cpu_lines = {}
+for core = 1, 16 do
+    table.insert(cpu_lines, string.format(
+        '${color4}Core_%-2d :$color ${cpu cpu%d}%%  ${color3}${cpubar cpu%d}\n',
+        core,
+        core,
+        core
+    ))
+end
+
+local function top_rows(object)
+    local rows = {}
+
+    table.insert(rows, '${color4}CPU Usage$color\n')
+    table.insert(rows, '${color5}NAME${alignr 12}PID     MEM      CPU$color\n')
+
+    for index = 1, 5 do
+        local highlight = index == 1 and '${color7}' or ''
+
+        table.insert(rows, string.format(
+            '%s${%s name %d}${alignr 12}${%s pid %d}   ${%s mem_res %d}   ${%s cpu %d}%%$color\n',
+            highlight,
+            object, index,
+            object, index,
+            object, index,
+            object, index
+        ))
+    end
+
+    return table.concat(rows)
+end
+
 conky.config = {
-    color0 = 'FFFFFF',
-    color2 = '70C9D7',
-    color3 = '696969',
-    color4 = 'D3D3D3',
-    color5 = '6F6F6F',
-    color6 = 'EE82EE',
-    color7 = 'FFDE21',
+    color0 = colors.text,
+    color3 = colors.section,
+    color4 = colors.label,
+    color5 = colors.muted,
+    color6 = colors.special,
+    color7 = colors.accent,
+
     alignment = 'middle_right',
-    background = true,
+    background = false,
     border_width = 1,
     cpu_avg_samples = 4,
-    default_color = 'FFFFFF',
+    default_color = colors.text,
     double_buffer = true,
     draw_borders = false,
     draw_graph_borders = true,
@@ -31,7 +96,7 @@ conky.config = {
     own_window_type = 'desktop',
     own_window_transparent = false,
     own_window_argb_visual = true,
-    own_window_argb_value = 190,
+    own_window_argb_value = 255,
     own_window_hints = 'undecorated,sticky,skip_taskbar,skip_pager',
     pad_percents = 3,
     short_units = true,
@@ -41,71 +106,64 @@ conky.config = {
     use_xft = true,
 }
 
-conky.text = [[
-${color3}SYSTEM INFORMATION    ${hr 2:0}
-${color4}System:${color0} $nodename $machine
-${color4}Uptime:${color0} $uptime
-${color4}Kernel:${color0} $kernel${alignr}${color0}
-${color4}Entropy:${color0} ${entropy_avail} / ${entropy_poolsize} ${alignr}[${entropy_perc}%]
-${color7}${entropy_bar 6,400}
-${color4}Battery:${color0} $battery_time ${alignr}[$battery_percent%]
-${color3}${battery_bar 6,400}
+conky.text = table.concat({
+    section('SYSTEM INFORMATION'),
 
-${color3}MEMORY & SWAP    ${hr 2:0}
-${color4}RAM Usage:${color0} $mem / $memmax${alignr}[$memperc%]
-${color3}${membar 6,400}
-${color4}Swap Usage:${color0} $swap / $swapmax${alignr}[$swapperc%]
-${color3}${swapbar 6,400}
+    label('System:'), ' $nodename $machine\n',
+    label('Uptime:'), ' $uptime\n',
+    label('Kernel:'), ' $kernel${alignr}${color0}\n',
+    label('Entropy:'), ' ${entropy_avail} / ${entropy_poolsize} ${alignr}[${entropy_perc}%]\n',
+    bar('entropy_bar'),
 
-${color3}CPU    ${hr 2:0}
-${color4}Frequency:${color0} $freq MHz${voffset 4}
-${color4}Core_1   :$color ${cpu cpu1}%  ${color3}${cpubar cpu1}
-${color4}Core_2   :$color ${cpu cpu2}%  ${color3}${cpubar cpu2}
-${color4}Core_3   :$color ${cpu cpu3}%  ${color3}${cpubar cpu3}
-${color4}Core_4   :$color ${cpu cpu4}%  ${color3}${cpubar cpu4}
-${color4}Core_5   :$color ${cpu cpu5}%  ${color3}${cpubar cpu5}
-${color4}Core_6   :$color ${cpu cpu6}%  ${color3}${cpubar cpu6}
-${color4}Core_7   :$color ${cpu cpu7}%  ${color3}${cpubar cpu7}
-${color4}Core_8   :$color ${cpu cpu8}%  ${color3}${cpubar cpu8}
-${color4}Core_9   :$color ${cpu cpu9}%  ${color3}${cpubar cpu9}
-${color4}Core_10 :$color ${cpu cpu10}%  ${color3}${cpubar cpu10}
-${color4}Core_11 :$color ${cpu cpu11}%  ${color3}${cpubar cpu11}
-${color4}Core_12 :$color ${cpu cpu12}%  ${color3}${cpubar cpu12}
-${color4}Core_13 :$color ${cpu cpu13}%  ${color3}${cpubar cpu13}
-${color4}Core_14 :$color ${cpu cpu14}%  ${color3}${cpubar cpu14}
-${color4}Core_15 :$color ${cpu cpu15}%  ${color3}${cpubar cpu15}
-${color4}Core_16 :$color ${cpu cpu16}%  ${color3}${cpubar cpu16}
-${color4}CPU Temperature:${color0} ${hwmon k10temp temp 1}°C
-${color4}CPU Usage:${color0} ${alignr}[${cpu cpu0}%]
-${color3}${cpugraph 40,400 FFFFFF FFDE21}
+    label('Battery:'), ' $battery_time ${alignr}[$battery_percent%]\n',
+    bar('battery_bar'),
 
-${color3}TOP 5 PROCESSES    ${hr 2:0}
-${color4}CPU Usage${color}
-${color5}NAME${alignr 12}PID     MEM      CPU$color
-${color7}${top name 1}${alignr 12}${top pid 1}   ${top mem_res 1}   ${top cpu 1}%$color
-${top name 2}${alignr 12}${top pid 2}   ${top mem_res 2}   ${top cpu 2}%
-${top name 3}${alignr 12}${top pid 3}   ${top mem_res 3}   ${top cpu 3}%
-${top name 4}${alignr 12}${top pid 4}   ${top mem_res 4}   ${top cpu 4}%
-${top name 5}${alignr 12}${top pid 5}   ${top mem_res 5}   ${top cpu 5}%
+    '\n',
+    section('MEMORY & SWAP'),
 
-${color4}Memory Usage${color}
-${color5}NAME${alignr 12}PID     MEM      CPU$color
-${color7}${top_mem name 1}${alignr 12}${top_mem pid 1}   ${top_mem mem_res 1}   ${top_mem cpu 1}%$color
-${top_mem name 2}${alignr 12}${top_mem pid 2}   ${top_mem mem_res 2}   ${top_mem cpu 2}%
-${top_mem name 3}${alignr 12}${top_mem pid 3}   ${top_mem mem_res 3}   ${top_mem cpu 3}%
-${top_mem name 4}${alignr 12}${top_mem pid 4}   ${top_mem mem_res 4}   ${top_mem cpu 4}%
-${top_mem name 5}${alignr 12}${top_mem pid 5}   ${top_mem mem_res 5}   ${top_mem cpu 5}%
+    label('RAM Usage:'), ' $mem / $memmax${alignr}[$memperc%]\n',
+    bar('membar'),
 
-${color3}NETWORKING    ${hr 2:0}
-${color4}Wireless:${color0} ${wireless_essid wlp4s0} (IP: ${addr wlp4s0})
-${color4}Wireless quality:${color0} ${alignr}[${wireless_link_qual_perc wlp4s0}%]
-${color3}${wireless_link_bar wlp4s0}
-${color4}Down:${color0} ${downspeedf wlp4s0}KiB/s ${alignr}Up: ${upspeedf wlp4s0}KiB/s
-${color4}Total:${color0} ${totaldown wlp4s0} ${alignr}Total: ${totalup wlp4s0}
-${color3}${downspeedgraph wlp4s0 40,190 FFFFFF FFDE21} ${alignr}${upspeedgraph wlp4s0 40,190 FFFFFF FFDE21}
+    label('Swap Usage:'), ' $swap / $swapmax${alignr}[$swapperc%]\n',
+    bar('swapbar'),
 
-${color3}FILE SYSTEM    ${hr 2:0}
-${color4}Disks 1 - Primary:${color0} ${fs_used} / ${fs_size} ${alignr}[${fs_used_perc}%]
-${color4}Reads:${color0} ${diskio_read nvme0n1}/s ${alignr}Writes: ${diskio_write nvme0n1}/s
-${color3}${diskiograph_read nvme0n1 40,190 FFFFFF FFDE21 scale -t}${alignr}${diskiograph_write nvme0n1 40,190 FFFFFF FFDE21 scale -t}
-]]
+    '\n',
+    section('CPU'),
+
+    label('Frequency:'), ' $freq MHz${voffset 4}\n',
+    table.concat(cpu_lines),
+
+    label('CPU Temperature:'), ' ${hwmon k10temp temp 1}°C\n',
+    label('CPU Usage:'), ' ${alignr}[${cpu cpu0}%]\n',
+    graph('cpugraph', '', 400),
+    '\n',
+
+    section('TOP 5 PROCESSES'),
+
+    top_rows('top'),
+
+    '\n',
+    label('Memory Usage'), '$color\n',
+    top_rows('top_mem'),
+
+    '\n',
+    section('NETWORKING'),
+
+    label('Wireless:'), ' ${wireless_essid wlp4s0} (IP: ${addr wlp4s0})\n',
+    label('Wireless quality:'), ' ${alignr}[${wireless_link_qual_perc wlp4s0}%]\n',
+    bar('wireless_link_bar wlp4s0'),
+
+    label('Down:'), ' ${downspeedf wlp4s0}KiB/s ${alignr}Up: ${upspeedf wlp4s0}KiB/s\n',
+    label('Total:'), ' ${totaldown wlp4s0} ${alignr}Total: ${totalup wlp4s0}\n',
+    graph('downspeedgraph', 'wlp4s0', 190), ' ${alignr}',
+    graph('upspeedgraph', 'wlp4s0', 190),
+    '\n',
+
+    section('FILE SYSTEM'),
+
+    label('Disks 1 - Primary:'), ' ${fs_used} / ${fs_size} ${alignr}[${fs_used_perc}%]\n',
+    label('Reads:'), ' ${diskio_read nvme0n1}/s ${alignr}Writes: ${diskio_write nvme0n1}/s\n',
+    graph('diskiograph_read', 'nvme0n1', 190), '${alignr}',
+    graph('diskiograph_write', 'nvme0n1', 190),
+    '\n',
+})
