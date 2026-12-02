@@ -5,6 +5,8 @@ COSMIC_CONFIG="$HOME/.config/cosmic"
 MODE_FILE="$COSMIC_CONFIG/com.system76.CosmicTheme.Mode/v1/is_dark"
 LEGION_CMD="$HOME/Documents/legion-kb-rgb"
 
+sleep 5s
+
 # Verify mode file.
 if [ ! -f "$MODE_FILE" ]; then
     echo "COSMIC mode file not found: $MODE_FILE"
@@ -62,8 +64,6 @@ B=$(printf '%d' "0x$(printf '%s' "$HEX" | cut -c 5-6)")
 
 # Apply the same color to all four keyboard zones.
 COLORS="$R,$G,$B,$R,$G,$B,$R,$G,$B,$R,$G,$B"
-
-sleep 5s
 
 # Apply keyboard lighting.
 if "$LEGION_CMD" set \

@@ -12,6 +12,8 @@ $CONFIG_DIR/conky_time
 $CONFIG_DIR/conky_todo
 "
 
+sleep 5s
+
 # Detect COSMIC theme mode.
 if [ ! -f "$MODE_FILE" ]; then
     echo "ERROR: COSMIC mode file not found."
@@ -112,8 +114,6 @@ for CONFIG in $CONFIGS; do
         "$CONFIG"
 
 done
-
-sleep 5s
 
 # Start Conky instances.
 for CONFIG in $CONFIGS; do
